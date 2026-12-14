@@ -11,10 +11,14 @@ import {
   REHYDRATE,
 } from 'redux-persist';
 
+import { authApi } from '../../features/auth/authApi';
+import authReducer from '../../features/auth/authSlice';
 import themeReducer from '../../theme/themeSlice';
 
 const rootReducer = combineReducers({
+  auth: authReducer,
   theme: themeReducer,
+  [authApi.reducerPath]: authApi.reducer,
 });
 
 /**
@@ -37,7 +41,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }),
+    }).concat(authApi.middleware),
 });
 
 export const persistor = persistStore(store);
