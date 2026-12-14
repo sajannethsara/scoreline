@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { View } from 'react-native';
 
-import { useAppDispatch } from '../../../app/store/hooks';
+import { useAppDispatch, useAppSelector } from '../../../app/store/hooks';
 import { AppText, Button, TextField } from '../../../components';
 import type { AuthStackScreenProps } from '../../../navigation/types';
 import { getErrorMessage } from '../../../services/errors';
@@ -20,6 +20,7 @@ export const LoginScreen = ({ navigation, route }: AuthStackScreenProps<'Login'>
   const dispatch = useAppDispatch();
   const [login, { isLoading, error, reset }] = useLoginMutation();
   const registeredUsername = route.params?.registeredUsername;
+  const pendingTeamId = useAppSelector((s) => s.auth.pendingTeamId);
 
   const { control, handleSubmit, setValue, formState } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -49,6 +50,9 @@ export const LoginScreen = ({ navigation, route }: AuthStackScreenProps<'Login'>
           tone="info"
           message={`Account "${registeredUsername}" created. DummyJSON doesn't store new users, so sign in with the demo account below.`}
         />
+      ) : null}
+      {pendingTeamId ? (
+        <Banner tone="info" message="Sign in to open the team that was shared with you." />
       ) : null}
       {error ? <Banner tone="error" message={getErrorMessage(error, 'Login failed.')} /> : null}
 
