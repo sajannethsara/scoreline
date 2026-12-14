@@ -1,0 +1,11 @@
+# Maestro E2E: the Share & deep link twist.
+# Opens scoreline://team/133604 and expects the Arsenal details screen.
+appId: com.scoreline.app
+---
+- launchApp
+- openLink: "scoreline://team/133604"
+- extendedWaitUntil:
+    visible:
+      id: "team-name"
+    timeout: 15000
+- assertVisible: "Arsenal"

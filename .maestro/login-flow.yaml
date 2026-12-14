@@ -1,0 +1,24 @@
+# Maestro E2E: sign in with the DummyJSON demo account and open a team.
+# Run against a development build (appId from app.json):
+#   maestro test .maestro/login-flow.yaml
+appId: com.scoreline.app
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome back"
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Username is required"
+- tapOn:
+    id: "login-username"
+- inputText: "emilys"
+- tapOn:
+    id: "login-password"
+- inputText: "emilyspass"
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Discover"
+- tapOn: "Arsenal.*"
+- assertVisible:
+    id: "team-name"
