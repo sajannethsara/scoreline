@@ -80,7 +80,9 @@ export const HomeScreen = ({ navigation }: MainTabScreenProps<'Home'>) => {
         refreshControl={
           <RefreshControl
             refreshing={isFetching && !isLoading}
-            onRefresh={refetch}
+            onRefresh={() => {
+              refetch();
+            }}
             tintColor={colors.primary}
           />
         }
