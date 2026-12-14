@@ -9,6 +9,7 @@ import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
 import { HomeScreen } from '../features/teams/screens/HomeScreen';
 import { useAppTheme } from '../theme';
 import type { MainTabParamList } from './types';
+import { usePendingDeepLink } from './usePendingDeepLink';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -22,6 +23,7 @@ export const MainTabs = () => {
   const { colors, spacing } = useAppTheme();
   const firstName = useAppSelector((s) => s.auth.user?.firstName);
   const favouriteCount = useAppSelector(selectFavouriteCount);
+  usePendingDeepLink();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
