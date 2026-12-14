@@ -9,6 +9,25 @@ import { getErrorMessage } from '../../../services/errors';
 import { useAppTheme } from '../../../theme';
 import { InfoRow } from '../components/InfoRow';
 import { SquadList } from '../components/SquadList';
+import type { Team } from '../types';
+
+type Fact = { icon: 'activity' | 'award' | 'calendar' | 'home' | 'map-pin'; label: string; value: string };
+
+/** Builds the list of key facts, skipping anything the API didn't provide. */
+const buildFacts = (team: Team): Fact[] => {
+  const facts: Fact[] = [
+    { icon: 'activity', label: 'Sport', value: team.sport },
+    { icon: 'award', label: 'League', value: team.league },
+  ];
+  if (team.formedYear) facts.push({ icon: 'calendar', label: 'Founded', value: String(team.formedYear) });
+  if (team.stadium) {
+    const seats = team.stadiumCapacity ? ` (${team.stadiumCapacity.toLocaleString()} seats)` : '';
+    facts.push({ icon: 'home', label: 'Stadium', value: team.stadium + seats });
+  }
+  const where = team.location ?? team.country;
+  if (where) facts.push({ icon: 'map-pin', label: 'Location', value: where });
+  return facts;
+};
 
 /** Receives only `teamId` and fetches everything it needs itself (also used for deep links). */
 export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'TeamDetails'>) => {
@@ -26,23 +45,7 @@ export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'Te
   if (!team)
     return <EmptyState icon="help-circle" title="Team not found" message={`No team exists with id ${teamId}.`} />;
 
-  const facts = [
-    { icon: 'activity' as const, label: 'Sport', value: team.sport },
-    { icon: 'award' as const, label: 'League', value: team.league },
-    team.formedYear ? { icon: 'calendar' as const, label: 'Founded', value: String(team.formedYear) } : null,
-    team.stadium
-      ? {
-          icon: 'home' as const,
-          label: 'Stadium',
-          value: team.stadiumCapacity
-            ? `${team.stadium} (${team.stadiumCapacity.toLocaleString()} seats)`
-            : team.stadium,
-        }
-      : null,
-    team.location ?? team.country
-      ? { icon: 'map-pin' as const, label: 'Location', value: (team.location ?? team.country) as string }
-      : null,
-  ].filter((f): f is NonNullable<typeof f> => !!f);
+  const facts = buildFacts(team);
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ paddingBottom: spacing.xxl }}>
