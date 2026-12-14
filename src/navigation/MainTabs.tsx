@@ -1,6 +1,8 @@
 import { Feather } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
+import { useAppSelector } from '../app/store/hooks';
+import { AppText } from '../components';
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
 import { HomeScreen } from '../features/teams/screens/HomeScreen';
@@ -16,12 +18,19 @@ const ICONS: Record<keyof MainTabParamList, keyof typeof Feather.glyphMap> = {
 };
 
 export const MainTabs = () => {
-  const { colors } = useAppTheme();
+  const { colors, spacing } = useAppTheme();
+  const firstName = useAppSelector((s) => s.auth.user?.firstName);
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
+        headerRight: () =>
+          firstName ? (
+            <AppText variant="label" muted style={{ marginRight: spacing.lg }} accessibilityLabel={`Signed in as ${firstName}`}>
+              Hi, {firstName}
+            </AppText>
+          ) : null,
         tabBarIcon: ({ color, size }) => <Feather name={ICONS[route.name]} size={size} color={color} />,
       })}
     >
