@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { useAppSelector } from '../app/store/hooks';
 import { AppText } from '../components';
+import { selectFavouriteCount } from '../features/favourites/favouritesSlice';
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
 import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
 import { HomeScreen } from '../features/teams/screens/HomeScreen';
@@ -20,6 +21,7 @@ const ICONS: Record<keyof MainTabParamList, keyof typeof Feather.glyphMap> = {
 export const MainTabs = () => {
   const { colors, spacing } = useAppTheme();
   const firstName = useAppSelector((s) => s.auth.user?.firstName);
+  const favouriteCount = useAppSelector(selectFavouriteCount);
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -35,7 +37,11 @@ export const MainTabs = () => {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Discover' }} />
-      <Tab.Screen name="Favourites" component={FavouritesScreen} />
+      <Tab.Screen
+        name="Favourites"
+        component={FavouritesScreen}
+        options={{ tabBarBadge: favouriteCount > 0 ? favouriteCount : undefined }}
+      />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );

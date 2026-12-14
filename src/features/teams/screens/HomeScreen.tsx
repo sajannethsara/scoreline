@@ -9,6 +9,7 @@ import { useGetTeamsByLeagueQuery, useSearchTeamsQuery } from '../../../services
 import { getErrorMessage } from '../../../services/errors';
 import { useAppTheme } from '../../../theme';
 import { useAppSelector } from '../../../app/store/hooks';
+import { FavouriteCardAction } from '../../favourites/components/FavouriteCardAction';
 import { LeagueChips } from '../components/LeagueChips';
 import { SearchBar } from '../components/SearchBar';
 import { TeamCard } from '../components/TeamCard';
@@ -74,7 +75,11 @@ export const HomeScreen = ({ navigation }: MainTabScreenProps<'Home'>) => {
         ]}
         renderItem={({ item }) => (
           <View style={columns === 1 ? { paddingHorizontal: spacing.lg } : styles.flex}>
-            <TeamCard team={item} onPress={() => navigation.navigate('TeamDetails', { teamId: item.id })} />
+            <TeamCard
+              team={item}
+              onPress={() => navigation.navigate('TeamDetails', { teamId: item.id })}
+              action={<FavouriteCardAction team={item} />}
+            />
           </View>
         )}
         refreshControl={
