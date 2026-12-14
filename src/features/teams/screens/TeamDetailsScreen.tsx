@@ -7,6 +7,8 @@ import type { AppStackScreenProps } from '../../../navigation/types';
 import { useGetTeamByIdQuery } from '../../../services/api/sportsApi';
 import { getErrorMessage } from '../../../services/errors';
 import { useAppTheme } from '../../../theme';
+import { FavouriteButton } from '../../favourites/components/FavouriteButton';
+import { useFavourite } from '../../favourites/useFavourite';
 import { InfoRow } from '../components/InfoRow';
 import { SquadList } from '../components/SquadList';
 import type { Team } from '../types';
@@ -35,10 +37,16 @@ export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'Te
   const { colors, spacing, radius, layout } = useAppTheme();
   const { data: team, isLoading, isError, error, refetch } = useGetTeamByIdQuery(teamId);
   const [expanded, setExpanded] = useState(false);
+  const { isFavourite, toggle } = useFavourite(team);
 
   useLayoutEffect(() => {
-    navigation.setOptions({ title: team?.name ?? 'Team' });
-  }, [navigation, team?.name]);
+    navigation.setOptions({
+      title: team?.name ?? 'Team',
+      headerRight: team
+        ? () => <FavouriteButton compact active={isFavourite} onPress={toggle} name={team.name} />
+        : undefined,
+    });
+  }, [navigation, team, isFavourite, toggle]);
 
   if (isLoading) return <LoadingState message="Loading team…" />;
   if (isError) return <ErrorState message={getErrorMessage(error)} onRetry={() => refetch()} />;
@@ -68,6 +76,9 @@ export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'Te
         <AppText variant="display" testID="team-name">
           {team.name}
         </AppText>
+        <View style={[styles.actions, { marginTop: spacing.md, gap: spacing.sm }]}>
+          <FavouriteButton active={isFavourite} onPress={toggle} name={team.name} />
+        </View>
         {team.alternateNames.length ? (
           <AppText muted style={{ marginTop: spacing.xxs }}>
             Also known as {team.alternateNames.slice(0, 3).join(', ')}
@@ -144,4 +155,5 @@ const styles = StyleSheet.create({
   body: { width: '100%', alignSelf: 'center' },
   section: { borderWidth: StyleSheet.hairlineWidth },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
+  actions: { flexDirection: 'row', alignItems: 'center' },
 });
