@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
-import { useLayoutEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useLayoutEffect, useState } from 'react';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText, EmptyState, ErrorState, LoadingState } from '../../../components';
+import { AppText, Button, EmptyState, ErrorState, IconButton, LoadingState } from '../../../components';
 import type { AppStackScreenProps } from '../../../navigation/types';
 import { useGetTeamByIdQuery } from '../../../services/api/sportsApi';
 import { getErrorMessage } from '../../../services/errors';
+import { shareTeam } from '../../../services/share';
 import { useAppTheme } from '../../../theme';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { useFavourite } from '../../favourites/useFavourite';
@@ -39,14 +40,28 @@ export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'Te
   const [expanded, setExpanded] = useState(false);
   const { isFavourite, toggle } = useFavourite(team);
 
+  const onShare = useCallback(async () => {
+    if (!team) return;
+    try {
+      await shareTeam(team);
+    } catch {
+      Alert.alert('Could not share', 'Please try again.');
+    }
+  }, [team]);
+
   useLayoutEffect(() => {
     navigation.setOptions({
       title: team?.name ?? 'Team',
       headerRight: team
-        ? () => <FavouriteButton compact active={isFavourite} onPress={toggle} name={team.name} />
+        ? () => (
+            <View style={styles.actions}>
+              <IconButton icon="share-2" accessibilityLabel={`Share ${team.name}`} onPress={onShare} testID="share-button" />
+              <FavouriteButton compact active={isFavourite} onPress={toggle} name={team.name} />
+            </View>
+          )
         : undefined,
     });
-  }, [navigation, team, isFavourite, toggle]);
+  }, [navigation, team, isFavourite, toggle, onShare]);
 
   if (isLoading) return <LoadingState message="Loading team…" />;
   if (isError) return <ErrorState message={getErrorMessage(error)} onRetry={() => refetch()} />;
@@ -78,6 +93,7 @@ export const TeamDetailsScreen = ({ route, navigation }: AppStackScreenProps<'Te
         </AppText>
         <View style={[styles.actions, { marginTop: spacing.md, gap: spacing.sm }]}>
           <FavouriteButton active={isFavourite} onPress={toggle} name={team.name} />
+          <Button title="Share" icon="share-2" variant="secondary" onPress={onShare} accessibilityHint="Shares a link that opens this team in Scoreline" />
         </View>
         {team.alternateNames.length ? (
           <AppText muted style={{ marginTop: spacing.xxs }}>
