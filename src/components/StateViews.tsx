@@ -25,7 +25,7 @@ export const ErrorState = ({ message = 'Something went wrong.', onRetry }: Error
     <View style={[styles.center, { padding: spacing.xl }]}>
       <Feather name="wifi-off" size={40} color={colors.danger} />
       <AppText variant="subtitle" style={{ marginTop: spacing.md, textAlign: 'center' }}>
-        Couldn't load data
+        Couldn&apos;t load data
       </AppText>
       <AppText muted style={{ marginTop: spacing.xs, textAlign: 'center' }}>
         {message}
