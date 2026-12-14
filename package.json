@@ -38,7 +38,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deeplink:android": "npx uri-scheme open scoreline://team/133604 --android",
+    "deeplink:ios": "npx uri-scheme open scoreline://team/133604 --ios"
   },
   "private": true
 }
