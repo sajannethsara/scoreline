@@ -88,7 +88,7 @@ export const LoginScreen = ({ navigation, route }: AuthStackScreenProps<'Login'>
             onChangeText={onChange}
             error={formState.errors.password?.message}
             returnKeyType="go"
-            onSubmitEditing={onSubmit}
+            onSubmitEditing={() => onSubmit()}
           />
         )}
       />
