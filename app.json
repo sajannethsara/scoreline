@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "scoreline",
+    "name": "Scoreline",
     "slug": "scoreline",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "scheme": "scoreline",
+    "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.scoreline.app"
     },
     "android": {
+      "package": "com.scoreline.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1F3A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +23,7 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": ["expo-secure-store", "expo-image"]
   }
 }
