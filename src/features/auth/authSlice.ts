@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { isAuthError } from '../../services/errors';
 import { clearSession, loadSession, saveSession } from '../../services/secureStorage';
@@ -11,9 +11,11 @@ export type AuthState = {
   status: AuthStatus;
   token: string | null;
   user: AuthUser | null;
+  /** Team opened from a deep link while signed out; shown right after login. */
+  pendingTeamId: string | null;
 };
 
-const initialState: AuthState = { status: 'restoring', token: null, user: null };
+const initialState: AuthState = { status: 'restoring', token: null, user: null, pendingTeamId: null };
 
 /** On launch: read the session from SecureStore and check it is still valid. */
 export const restoreSession = createAsyncThunk<Session | null>(
@@ -55,7 +57,11 @@ export const logout = createAsyncThunk('auth/logout', async (_, { dispatch }) =>
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    setPendingTeamId(state, action: PayloadAction<string | null>) {
+      state.pendingTeamId = action.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(restoreSession.fulfilled, (state, { payload }) => {
@@ -75,8 +81,10 @@ const authSlice = createSlice({
         state.status = 'unauthenticated';
         state.token = null;
         state.user = null;
+        state.pendingTeamId = null;
       });
   },
 });
 
+export const { setPendingTeamId } = authSlice.actions;
 export default authSlice.reducer;
