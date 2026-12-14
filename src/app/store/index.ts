@@ -13,11 +13,13 @@ import {
 
 import { authApi } from '../../features/auth/authApi';
 import authReducer from '../../features/auth/authSlice';
+import favouritesReducer from '../../features/favourites/favouritesSlice';
 import { sportsApi } from '../../services/api/sportsApi';
 import themeReducer from '../../theme/themeSlice';
 
 const rootReducer = combineReducers({
   auth: authReducer,
+  favourites: favouritesReducer,
   theme: themeReducer,
   [authApi.reducerPath]: authApi.reducer,
   [sportsApi.reducerPath]: sportsApi.reducer,
@@ -31,7 +33,7 @@ const persistConfig = {
   key: 'scoreline-root',
   version: 1,
   storage: AsyncStorage,
-  whitelist: ['theme'],
+  whitelist: ['favourites', 'theme'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
