@@ -48,7 +48,6 @@ export type MainTabScreenProps<T extends keyof MainTabParamList> = CompositeScre
 >;
 
 declare global {
-  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace ReactNavigation {
     // Gives useNavigation() full type safety without generics.
     // eslint-disable-next-line @typescript-eslint/no-empty-object-type
