@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { forwardRef, useState } from 'react';
+import { useState, type ComponentRef, type Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { useAppTheme } from '../theme';
@@ -7,14 +7,15 @@ import { AppText } from './AppText';
 import { IconButton } from './IconButton';
 
 type Props = TextInputProps & {
+  /** React 19: refs are regular props, so no forwardRef is needed. */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
   label: string;
   error?: string;
   icon?: keyof typeof Feather.glyphMap;
   secure?: boolean;
 };
 
-export const TextField = forwardRef<TextInput, Props>(
-  ({ label, error, icon, secure, style, ...rest }, ref) => {
+export const TextField = ({ label, error, icon, secure, style, ref, ...rest }: Props) => {
     const { colors, spacing, radius, layout, typography } = useAppTheme();
     const [hidden, setHidden] = useState(true);
     const borderColor = error ? colors.danger : colors.border;
@@ -71,10 +72,7 @@ export const TextField = forwardRef<TextInput, Props>(
         ) : null}
       </View>
     );
-  },
-);
-
-TextField.displayName = 'TextField';
+};
 
 const styles = StyleSheet.create({
   inputRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1 },
