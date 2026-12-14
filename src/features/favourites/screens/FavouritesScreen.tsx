@@ -7,13 +7,13 @@ import type { MainTabScreenProps } from '../../../navigation/types';
 import { useAppTheme } from '../../../theme';
 import { TeamCard } from '../../teams/components/TeamCard';
 import { FavouriteButton } from '../components/FavouriteButton';
-import { removeFavourite } from '../favouritesSlice';
+import { removeFavourite, selectFavouriteList } from '../favouritesSlice';
 
 export const FavouritesScreen = ({ navigation }: MainTabScreenProps<'Favourites'>) => {
   const { colors, spacing, layout } = useAppTheme();
   const dispatch = useAppDispatch();
   const columns = useGridColumns();
-  const favourites = useAppSelector((s) => s.favourites.ids.map((id) => s.favourites.byId[id]));
+  const favourites = useAppSelector(selectFavouriteList);
 
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>

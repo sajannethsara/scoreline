@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { Team } from '../teams/types';
 
@@ -53,3 +53,9 @@ export default favouritesSlice.reducer;
 type WithFavourites = { favourites: FavouritesState };
 export const selectIsFavourite = (state: WithFavourites, id: string) => !!state.favourites.byId[id];
 export const selectFavouriteCount = (state: WithFavourites) => state.favourites.ids.length;
+
+/** Memoised so components don't re-render on every store update (new array each call otherwise). */
+export const selectFavouriteList = createSelector(
+  [(s: WithFavourites) => s.favourites.ids, (s: WithFavourites) => s.favourites.byId],
+  (ids, byId) => ids.map((id) => byId[id]).filter(Boolean),
+);
