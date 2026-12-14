@@ -1,10 +1,12 @@
 import { Feather } from '@expo/vector-icons';
+import { View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { useAppSelector } from '../app/store/hooks';
 import { AppText } from '../components';
 import { selectFavouriteCount } from '../features/favourites/favouritesSlice';
 import { FavouritesScreen } from '../features/favourites/screens/FavouritesScreen';
+import { ThemeToggleButton } from '../features/profile/components/ThemeToggleButton';
 import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
 import { HomeScreen } from '../features/teams/screens/HomeScreen';
 import { useAppTheme } from '../theme';
@@ -29,12 +31,16 @@ export const MainTabs = () => {
       screenOptions={({ route }) => ({
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        headerRight: () =>
-          firstName ? (
-            <AppText variant="label" muted style={{ marginRight: spacing.lg }} accessibilityLabel={`Signed in as ${firstName}`}>
-              Hi, {firstName}
-            </AppText>
-          ) : null,
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: spacing.sm }}>
+            {firstName ? (
+              <AppText variant="label" muted accessibilityLabel={`Signed in as ${firstName}`}>
+                Hi, {firstName}
+              </AppText>
+            ) : null}
+            <ThemeToggleButton />
+          </View>
+        ),
         tabBarIcon: ({ color, size }) => <Feather name={ICONS[route.name]} size={size} color={color} />,
       })}
     >

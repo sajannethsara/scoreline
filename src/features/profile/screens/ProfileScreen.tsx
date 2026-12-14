@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../../../app/store/hooks';
 import { AppText, Button } from '../../../components';
 import { logout } from '../../auth/authSlice';
+import { ThemeModeSelector } from '../components/ThemeModeSelector';
 import { useAppTheme } from '../../../theme';
 
 export const ProfileScreen = () => {
@@ -38,6 +39,14 @@ export const ProfileScreen = () => {
             {user?.email}
           </AppText>
         </View>
+
+        <AppText variant="subtitle" style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
+          Appearance
+        </AppText>
+        <ThemeModeSelector />
+        <AppText variant="caption" muted style={{ marginTop: spacing.xs }}>
+          Your choice is saved on this device and kept after restarting the app.
+        </AppText>
 
         <Button
           testID="logout-button"
